@@ -1,20 +1,18 @@
-# Zeittracking Winterdienst - Offline PWA
+# Hausmeisterdienst - Offline-Zeiterfassung (PWA)
 
-**Für Windows und iPhone 11.** Keine Xcode-Installation nötig. Die App läuft als Web-App mit lokalem IndexedDB-Speicher und Service-Worker-Offline-Cache.
+Für Windows und iPhone 11. Kunden, Objekte, Fotos, Tätigkeiten inklusive Sonstiges, Timer, manuelle Zeiten, Auswertungen, CSV für Excel, Dateiteilen, Hell/Dunkel, lokale Datensicherung.
 
-## Auf GitHub hochladen
-1. Neues öffentliches Repository anlegen (z. B. `zeittracking-winterdienst`).
-2. **Alle Dateien aus diesem ZIP direkt ins Hauptverzeichnis** des Repositorys hochladen, nicht die ZIP-Datei selbst.
-3. `Settings` > `Pages` > `Build and deployment` > `Deploy from a branch` > `main` > `/(root)` > `Save`.
-4. Die veröffentlichte Adresse ist üblicherweise `https://DEINNAME.github.io/zeittracking-winterdienst/`.
-5. Auf dem iPhone in **Safari** öffnen, Teilen > **Zum Home-Bildschirm** > **Als Web-App öffnen** > Hinzufügen.
-6. Die App einmal vollständig online öffnen, dann Flugmodus testen.
+## GitHub aktualisieren
+1. Im bisherigen Repository `zeittracking-winterdienst` unter **Code > Add file > Upload files** die Dateien `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `README.md` hochladen und gleichnamige Dateien ersetzen.
+2. Änderungen committen. **Settings > Pages** bleibt auf `main` und `/(root)`.
+3. Bestehende App öffnen und bei Bedarf neu laden. Wenn alte Darstellung aus dem Cache erscheint, App bei Internetverbindung neu öffnen.
+4. Auf iPhone in Safari über **Teilen > Zum Home-Bildschirm** installieren.
 
-## Datenschutz
-Es gibt keinen Backend-Server, keine Anmeldung, keine Cloud-Datenbank und keine Datenübertragung durch den App-Code. Kunden, Bilder und Zeiten werden ausschließlich in IndexedDB auf dem Gerät gespeichert. GitHub Pages hostet nur öffentliche Programmdateien. E-Mail-Versand/Dateiteilen wird vom Betriebssystem ausgeführt und benötigt gegebenenfalls Internet.
+## Datenerhalt
+Die lokale IndexedDB nutzt **absichtlich denselben Datenbanknamen** `winterdienst-lokal-v1` wie die vorherige Version. Auf **derselben GitHub-Pages-Adresse und im selben Browser-/App-Speicher** sollen bestehende Daten erhalten bleiben. Die Anwendung überträgt keine Kundendaten an GitHub. Unbedingt **vor dem Update eine JSON-Sicherung** unter Auswertung erstellen. Das Löschen der Web-App, das Löschen von Websitedaten oder ein anderer Hostname kann lokale Daten unzugänglich machen.
 
-## Sicherung
-Unter **Auswertung** kann eine vollständige JSON-Sicherung exportiert und wiederhergestellt werden. Regelmäßig sichern! iOS kann Websitedaten bei bestimmten Aktionen entfernen; die Sicherung außerhalb der App aufbewahren. CSV ist für Excel geeignet, aber keine native XLSX-Datei.
+## CSV / E-Mail
+CSV ist in Excel lesbar, aber keine native XLSX-Datei. Der E-Mail-Knopf öffnet auf unterstützten Geräten das System-Teilen-Menü für die CSV-Datei; andernfalls wird sie heruntergeladen und muss manuell an eine E-Mail angehängt werden. Für E-Mail-Versand wird eine eingerichtete Mail-App und meist Internet benötigt.
 
-## Grenzen
-Kein App-Store-Paket und keine native iOS-App. Service Worker benötigt HTTPS (GitHub Pages bietet HTTPS). Vor dem produktiven Einsatz Offline-Modus, Sicherung und CSV mit eigenen Testdaten prüfen. Kein automatischer Datenabgleich zwischen Geräten. Beim Ändern von Kunden-/Objektnamen bleiben Verknüpfungen über IDs erhalten.
+## Technische Hinweise
+Offline-Cache mit Service Worker (HTTPS/GitHub Pages erforderlich). Keine Server-Datenbank, keine Anmeldung, keine Cloud-Synchronisierung. Die grünen Werte zeigen **heute erfasste Stunden** auf der Wochenkarte und **diese Woche erfasste Stunden im aktuellen Monat** auf der Monatskarte. Zeitbuchungen über Mitternacht werden in der Auswertung ihrem Startdatum zugeordnet. Vor produktiver Nutzung auf iPhone und Windows testen und regelmäßig sichern.
