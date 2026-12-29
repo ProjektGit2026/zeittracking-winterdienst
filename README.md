@@ -1,19 +1,12 @@
-# Hausmeisterdienst 4.0 - Offline PWA
+# Hausmeisterdienst - vollständige GitHub-Pages-PWA
 
-Für GitHub Pages: Alle fünf Dateien im Repository-Hauptverzeichnis ablegen und unter Settings > Pages die Veröffentlichung von `main` / `(root)` aktivieren. Die App danach in Safari über Teilen > Zum Home-Bildschirm hinzufügen.
+## Hochladen
+Alle sieben Dateien (index.html, app.js, style.css, sw.js, manifest.webmanifest, icon.svg, README.md) direkt in das Hauptverzeichnis des GitHub-Repositories hochladen. Unter Settings > Pages `main` / `(root)` auswählen. Danach in Safari über Teilen > Zum Home-Bildschirm hinzufügen.
 
 ## Funktionen
-- Kunden mit beliebig vielen Objekten und optionalen Bildern
-- Zeit starten, stoppen, manuell erfassen, bearbeiten und mit Bestätigung löschen
-- Betriebsmitteltabelle mit frei erweiterbaren Zeilen und Mengen, Vorschlag Streusalz bei Winterdienst
-- Wochen-/Monatsstunden, letzte Einträge, Tätigkeiten und Notizen
-- Auswertung nach Kunde, Objekt, Tätigkeit und Zeitraum; Kreisdiagramm, CSV, Druck
-- Lokale Datensicherung als JSON und Wiederherstellung
-- Zeitgesteuerte lokale Sicherung bei geöffneter App (täglich/wöchentlich, Uhrzeit), maximal 10 Kopien
+Kunden und beliebig viele Objekte; erstes Objekt sichtbar, weitere aufklappbar; Objektbild/Initialen; Start/Stopp-Timer; manuelle Zeiteinträge und Bearbeiten/Löschen mit Sicherheitsabfrage; Betriebsmittel mit frei erweiterbarer Menge; Tätigkeiten und Sonstiges; Wochen-/Monatsstunden; Tabelle der letzten Einträge; Datums-Schnellfilter Heute, letzter Monat, dieses Jahr, Kalender oder Jahr/Monat/Tag; Auswertungstabelle mit Von/Bis/Gesamt und monatlichen Objektsummen; Kreisdiagramm mit Prozentanteilen; CSV für Excel und Drucken/PDF; JSON-Sicherung und Wiederherstellung; tägliche/wöchentliche lokale Kopien bei geöffneter App.
 
-## Wichtige Grenzen
-- Keine Sicherung bei geschlossener App zum exakten Termin; Safari/iOS bietet dafür keine verlässliche Hintergrundausführung. Automatische Kopien liegen im selben Browser-Speicher und sind **kein** Schutz bei Datenlöschung. Regelmäßig über „Jetzt Daten sichern“ eine JSON-Datei extern sichern.
-- Keine Cloud, kein Server, keine Datenübertragung durch den Code. Browser-Speicher kann durch Browser-/App-Datenlöschung verloren gehen.
-- CSV ist Excel-kompatibel, kein natives XLSX.
-- Daten aus älteren Versionen können nur übernommen werden, wenn sie in einem der unterstützten lokalen Speicher-Schlüssel liegen. **Vor dem Update unbedingt die alte Version extern sichern!**
-- Quellcode wurde nicht auf echten iPhones getestet. iOS 15 / iPhone 6s: Web-App im Safari-Browser testen.
+## Wichtige Hinweise
+**Vor einem Update immer eine externe JSON-Sicherung erstellen.** Diese Neufassung verwendet den Speicher-Schlüssel `hausmeisterdienst-complete-v5`. Eine automatische Migration aus unbekannten älteren App-Versionen ist **nicht implementiert**. Bestehende Daten werden dadurch nicht automatisch übernommen. Die bisherige App-Adresse nicht löschen oder Browserdaten entfernen, bevor ein getesteter Import erfolgt ist.
+
+Lokale Kopien liegen im selben Browser und schützen nicht vor Verlust von Websitedaten. Bei geschlossener App ist keine automatische Sicherung zu einer festen Uhrzeit möglich. CSV ist Excel-kompatibel, kein natives XLSX. GitHub hostet nur den Code, nicht die Arbeitsdaten. Das Projekt wurde auf JavaScript-Syntax und ZIP-Integrität geprüft, aber nicht auf einem echten iPhone 6s oder 11 getestet.
