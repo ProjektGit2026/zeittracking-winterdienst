@@ -1,18 +1,24 @@
-# Hausmeisterdienst - Offline-Zeiterfassung (PWA)
+# Hausmeisterdienst 3.0 - Offline PWA
 
-Für Windows und iPhone 11. Kunden, Objekte, Fotos, Tätigkeiten inklusive Sonstiges, Timer, manuelle Zeiten, Auswertungen, CSV für Excel, Dateiteilen, Hell/Dunkel, lokale Datensicherung.
+Für iPhone 6s (iOS 15) und iPhone 11 als Web-App vorgesehen. Keine Cloud, kein Login, keine Netzwerkanfragen für Arbeitsdaten. Auf dem iPhone 6s vor produktiver Nutzung besonders gründlich testen.
 
-## GitHub aktualisieren
-1. Im bisherigen Repository `zeittracking-winterdienst` unter **Code > Add file > Upload files** die Dateien `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `README.md` hochladen und gleichnamige Dateien ersetzen.
-2. Änderungen committen. **Settings > Pages** bleibt auf `main` und `/(root)`.
-3. Bestehende App öffnen und bei Bedarf neu laden. Wenn alte Darstellung aus dem Cache erscheint, App bei Internetverbindung neu öffnen.
-4. Auf iPhone in Safari über **Teilen > Zum Home-Bildschirm** installieren.
+## Update auf GitHub
+1. Vorher in der alten App unter **Datensicherung** eine JSON-Sicherung erstellen.
+2. Diese sechs Dateien entpacken und im bestehenden Repository `zeittracking-winterdienst` hochladen: `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `README.md`.
+3. Gleichnamige Dateien ersetzen und committen. GitHub Pages bleibt `main` / `(root)`.
+4. Bestehende App bei Internetverbindung neu öffnen. Der Service Worker aktualisiert den Offline-Cache.
 
-## Datenerhalt
-Die lokale IndexedDB nutzt **absichtlich denselben Datenbanknamen** `winterdienst-lokal-v1` wie die vorherige Version. Auf **derselben GitHub-Pages-Adresse und im selben Browser-/App-Speicher** sollen bestehende Daten erhalten bleiben. Die Anwendung überträgt keine Kundendaten an GitHub. Unbedingt **vor dem Update eine JSON-Sicherung** unter Auswertung erstellen. Das Löschen der Web-App, das Löschen von Websitedaten oder ein anderer Hostname kann lokale Daten unzugänglich machen.
+## Funktionen
+- Kunden mit aufklappbaren, beliebig vielen Objekten und Objektfotos
+- Start/Stopp mit Streusalz in kg und frei benennbaren Betriebsmitteln, Mengen, Einheiten
+- Manuelle Zeiten mit separaten Datums-, Stunden- und Minutenfeldern, Notizen
+- Letzte Einträge mit Bild oder farbigen Kundeninitialen
+- Auswertung mit Kreisdiagramm, Prozenten, Tabelle, Filtern, CSV und Druckansicht
+- JSON-Sicherung und Wiederherstellung in eigenem Tab
+- Lokale IndexedDB und Offline-Cache
 
-## CSV / E-Mail
-CSV ist in Excel lesbar, aber keine native XLSX-Datei. Der E-Mail-Knopf öffnet auf unterstützten Geräten das System-Teilen-Menü für die CSV-Datei; andernfalls wird sie heruntergeladen und muss manuell an eine E-Mail angehängt werden. Für E-Mail-Versand wird eine eingerichtete Mail-App und meist Internet benötigt.
+## Daten und Einschränkungen
+Die App nutzt absichtlich weiterhin die lokale Datenbank `winterdienst-lokal-v1`, damit vorhandene Daten unter derselben Website-Adresse und im selben Browserprofil erhalten bleiben können. Browserdaten löschen oder die App deinstallieren kann Datenverlust verursachen. Immer externe JSON-Sicherungen erstellen. Die Auswertung ordnet Einsätze dem Startdatum zu. CSV lässt sich in Excel öffnen; es ist keine echte XLSX-Datei. Druckansicht verwendet die Druckfunktion des Browsers (auf dem iPhone ggf. als PDF speichern). Ein direktes Kopieren der PWA-Dateien per iPhone-USB-Kabel in Windows Downloads ist nicht möglich, weil Safari-PWAs keine Apple-Dateifreigabe-App sind. Offline-Alternative: CSV über das iPhone-Teilen-Menü in Dateien sichern, mit kompatiblem Lightning-USB-Adapter auf einen USB-Stick kopieren, dann am Windows-PC nach Downloads kopieren.
 
-## Technische Hinweise
-Offline-Cache mit Service Worker (HTTPS/GitHub Pages erforderlich). Keine Server-Datenbank, keine Anmeldung, keine Cloud-Synchronisierung. Die grünen Werte zeigen **heute erfasste Stunden** auf der Wochenkarte und **diese Woche erfasste Stunden im aktuellen Monat** auf der Monatskarte. Zeitbuchungen über Mitternacht werden in der Auswertung ihrem Startdatum zugeordnet. Vor produktiver Nutzung auf iPhone und Windows testen und regelmäßig sichern.
+## Qualität
+Quellcode wurde syntaktisch geprüft, aber nicht auf einem realen iPhone 6s oder 11 getestet. Bitte vor produktivem Einsatz alle Kernfunktionen, CSV, Druck, Sicherung und Offline-Modus prüfen.
